@@ -1026,7 +1026,7 @@ private:
 	static const SOption _debugger[3];
 	static const SOption _hooktype[8];
 	static const SOption _exitTo[3];
-	static const SOption _privateServer[3];
+	static const SOption _privateServer[4];
 	
 	static const SOption _GlobalGCvideoModes[6];
 	static const SOption _GCvideoModes[7];
