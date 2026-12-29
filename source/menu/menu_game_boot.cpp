@@ -865,10 +865,12 @@ void CMenu::_launchChannel(dir_discHdr *hdr)
 
 	u8 private_server = m_gcfg2.getUInt(id, "private_server", 0);
 	string server_addr = "";
-	if(private_server > 2)
+	if(private_server >= ARRAY_SIZE(CMenu::_privateServer))
 	{
 		vector<string> custom_servers = stringToVector(m_cfg.getString("custom_servers", "servers"), '|');
-		server_addr = m_cfg.getString("custom_servers", fmt("%s_url", custom_servers[private_server - 3]), "");
+		u8 custom_idx = private_server - ARRAY_SIZE(CMenu::_privateServer);
+		if(custom_idx < custom_servers.size())
+			server_addr = m_cfg.getString("custom_servers", fmt("%s_url", custom_servers[custom_idx]), "");
 	}
 
 	u32 returnTo = 0;
@@ -1126,10 +1128,12 @@ void CMenu::_launchWii(dir_discHdr *hdr, bool dvd, bool disc_cfg)
 	
 	u8 private_server = m_gcfg2.getUInt(id, "private_server", 0);
 	string server_addr = "";
-	if(private_server > 2)
+	if(private_server >= ARRAY_SIZE(CMenu::_privateServer))
 	{
 		vector<string> custom_servers = stringToVector(m_cfg.getString("custom_servers", "servers"), '|');
-		server_addr = m_cfg.getString("custom_servers", fmt("%s_url", custom_servers[private_server - 3]), "");
+		u8 custom_idx = private_server - ARRAY_SIZE(CMenu::_privateServer);
+		if(custom_idx < custom_servers.size())
+			server_addr = m_cfg.getString("custom_servers", fmt("%s_url", custom_servers[custom_idx]), "");
 	}
 
 	u32 returnTo = 0;

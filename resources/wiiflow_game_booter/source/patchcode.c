@@ -683,7 +683,9 @@ void PrivateServerPatcher(void *addr, u32 len, u8 private_server, const char *se
 	while (++cur < end);
 	if(private_server == PRIVSERV_WIIMMFI)
 		domainpatcher(addr, len, "wiimmfi.de");
-	else if (private_server > PRIVSERV_WIIMMFI && strlen(serverAddr) > 3)
+	else if(private_server == PRIVSERV_OPENPAK)
+		domainpatcher(addr, len, "openpak.org");
+	else if (private_server > PRIVSERV_OPENPAK && strlen(serverAddr) > 3)
 		domainpatcher(addr, len, serverAddr);
 }
 

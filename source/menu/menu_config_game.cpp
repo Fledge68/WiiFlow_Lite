@@ -133,10 +133,11 @@ const CMenu::SOption CMenu::_debugger[3] = {
 	{ "dbgfwrite", L"OSReport" },
 };
 
-const CMenu::SOption CMenu::_privateServer[3] = {
+const CMenu::SOption CMenu::_privateServer[4] = {
 	{ "off", L"Off" },
 	{ "ps_nossl", L"No SSL only" },
 	{ "ps_wiimmfi", L"wiimmfi" },
+	{ "ps_openpak", L"OpenPak" },
 };
 
 template <class T> static inline T loopNum(T i, T s)
@@ -407,11 +408,11 @@ void CMenu::_showConfigGame()
 	else if(m_configGamePage == 5)
 	{
 		m_btnMgr.setText(m_configLbl1, _t("cfgg45", L"Private Server"));
-		i = min(m_gcfg2.getUInt(id, "private_server", 0), ARRAY_SIZE(CMenu::_privateServer) - 1u);
-		if(i < 3)
+		i = min(m_gcfg2.getUInt(id, "private_server", 0), static_cast<u32>(ARRAY_SIZE(CMenu::_privateServer) + custom_servers.size() - 1u));
+		if(i < ARRAY_SIZE(CMenu::_privateServer))
 			m_btnMgr.setText(m_configLbl1Val, _t(CMenu::_privateServer[i].id, CMenu::_privateServer[i].text));
 		else
-			m_btnMgr.setText(m_configLbl1Val, custom_servers[i - 3]);//wstringEx()
+			m_btnMgr.setText(m_configLbl1Val, custom_servers[i - ARRAY_SIZE(CMenu::_privateServer)]);//wstringEx()
 		m_btnMgr.show(m_configLbl1);
 		m_btnMgr.show(m_configLbl1Val);
 		m_btnMgr.show(m_configBtn1P);
@@ -764,10 +765,10 @@ void CMenu::_configGame(const dir_discHdr *hdr, bool disc)
 					s8 direction = m_btnMgr.selected(m_configBtn1P) ? 1 : -1;
 					i = loopNum(m_gcfg2.getUInt(id, "private_server") + direction, ARRAY_SIZE(CMenu::_privateServer) + custom_servers.size());
 					m_gcfg2.setUInt(id, "private_server", i);
-					if(i < 3)
+					if(i < ARRAY_SIZE(CMenu::_privateServer))
 						m_btnMgr.setText(m_configLbl1Val, _t(CMenu::_privateServer[i].id, CMenu::_privateServer[i].text));
 					else
-						m_btnMgr.setText(m_configLbl1Val, custom_servers[i - 3]);//wstringEx()
+						m_btnMgr.setText(m_configLbl1Val, custom_servers[i - ARRAY_SIZE(CMenu::_privateServer)]);//wstringEx()
 				}
 				else if(m_btnMgr.selected(m_configBtn2P) || m_btnMgr.selected(m_configBtn2M))
 				{
